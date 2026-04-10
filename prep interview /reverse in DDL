@@ -1,0 +1,82 @@
+How to Speak This in an Interview
+
+Step 1 — Understand the Problem (Say this first)
+
+"So the problem says — I'm given the head of a Doubly Linked List, and I need to reverse it in place, such that the node which was the last node becomes the new head, and I return the new head."
+
+
+"In a doubly linked list, every node has three parts — a data, a next pointer pointing to the next node, and a prev pointer pointing to the previous node. So when I reverse it, the next pointers should become prev and the prev pointers should become next for every single node."
+
+
+Approach 1 — Brute Force using Stack
+
+"The first thing that hits my mind is — if I could somehow collect all the values and then refill the list in reverse order, that would work. And the best data structure for that is a stack, because stack gives me Last In First Out."
+
+Thought process:
+
+"I'll traverse the entire doubly linked list from head to tail, and keep pushing the data of every node onto a stack. Once I've pushed all values, I'll again traverse the list from head to tail — but this time, for each node, I'll pop from the stack and assign that popped value as the node's data."
+
+
+"Since stack is LIFO, the last element I pushed — which is the tail's value — gets popped first, so it gets assigned to the head node. Effectively, this reverses the data without touching any pointers."
+
+Complexity:
+
+"Time complexity is O(N) for the first traversal to push, and O(N) for the second traversal to pop and assign — so overall O(N). Space complexity is O(N) because I'm using a stack that holds all N values."
+
+Limitation:
+
+"But this is not optimal because I'm using extra space. In an interview, the follow-up will definitely be — can you do it in O(1) space?"
+
+
+Approach 2 — Optimal: Swap next and prev pointers in-place
+
+"The better approach is to not use any extra space at all. Instead of touching the data, I'll just swap the next and prev pointers of every node."
+
+Core Intuition:
+
+"Think about it — if I reverse a doubly linked list, what changes? For every node, what was its next should now become its prev, and what was its prev should now become its next. So I just need to swap these two pointers for every node in the list."
+
+Walk through the algorithm:
+
+"I'll take a pointer current starting at the head. I'll also take a temporary pointer — let's call it temp — initialized to NULL."
+
+
+"Now I run a while loop as long as current is not NULL. Inside the loop, I do three things:
+
+Store current->prev in temp
+Set current->prev = current->next — so the prev now points forward
+Set current->next = temp — so the next now points backward
+Then I move current to current->prev — which is actually the original next node, because we just swapped it."
+
+
+
+"After the loop ends, current is NULL. But temp is pointing to the last node I visited — which is the new head of the reversed list. So I return temp."
+
+Dry run example (say this clearly):
+
+"Let's say my list is: 1 ↔ 2 ↔ 3 ↔ 4
+For node 1: prev was NULL, next was 2. After swap — prev becomes 2, next becomes NULL. Move current to node 2.
+For node 2: prev was 1, next was 3. After swap — prev becomes 3, next becomes 1. Move current to node 3.
+For node 3: prev was 2, next was 4. After swap — prev becomes 4, next becomes 2. Move current to node 4.
+For node 4: prev was 3, next was NULL. After swap — prev becomes NULL, next becomes 3. Move current to NULL — loop ends. temp = node 4.*
+So I return node 4 as the new head, and the list is now: 4 ↔ 3 ↔ 2 ↔ 1. Correct!"
+
+Complexity:
+
+"Time complexity is O(N) — single pass through the list. Space complexity is O(1) — no extra space used. This is the optimal solution."
+
+
+Edge Cases (always mention these)
+
+"I should also handle edge cases:
+
+If the head is NULL — empty list — just return NULL.
+If there's only one node — its next and prev are both NULL, swapping them does nothing, and I return that node itself — which is correct."
+
+
+
+Final Summary to wrap up in interview
+
+"So to summarize — Brute force uses a stack to collect values and reassign them in reverse, giving O(N) time and O(N) space. The optimal approach swaps the next and prev pointers of every node in a single pass, giving O(N) time and O(1) space. In an interview I'd directly go with the optimal approach but mention the brute force first to show my thinking."
+
+
